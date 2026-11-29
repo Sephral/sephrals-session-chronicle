@@ -10,7 +10,7 @@ export const MODULE_ID = "sephrals-session-chronicle";
 export const TEMPLATES = `modules/${MODULE_ID}/templates`;
 
 /** The Foundry versions the module was verified against (see the self test). */
-export const TESTED_VERSIONS = {core: "14.370"};
+export const TESTED_VERSIONS = {core: "14.371"};
 
 /** Sephral's modules whose public APIs the chronicle reads when they are active. */
 export const PARTNERS = {
