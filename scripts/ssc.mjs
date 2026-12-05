@@ -5,7 +5,9 @@ import {ageSession, applyPlayerAccess, currentState, endSession, flush, journal,
 import {registerCollector, rememberLevels, watchShows} from "./collector.mjs";
 import {registerDebug} from "./debug.mjs";
 import {saveDebugFile} from "./debug-file.mjs";
+import {chronicleTips} from "./chronicle-tips.mjs";
 import {registerHubModule} from "./hub.mjs";
+import {registerTips} from "./tips.mjs";
 import {applyModuleLanguage} from "./language.mjs";
 import {noticeNewVersions, runSelfTest} from "./selftest.mjs";
 import {changeLanguage, registerSettings} from "./settings.mjs";
@@ -20,6 +22,7 @@ const TICK_MS = 60 * 1000;
 
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTips(MODULE_ID, chronicleTips());
   registerSettings({
     language: value => changeLanguage(value, refreshChronicle),
     redraw: () => refreshChronicle(),

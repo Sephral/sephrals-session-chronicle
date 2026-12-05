@@ -120,7 +120,7 @@
       "removeFact": "Remove this entry from the page",
       "noteLabel": "A line from you for the page",
       "notePlaceholder": "What should everyone remember about this night?",
-      "noteHintOpen": "Goes on the page and on the Previously card at the next session.",
+      "noteHintOpen": "Goes on the page and on the \"Previously\" card at the next session.",
       "noteHintLast": "Changes the page {name}.",
       "noteHintNone": "Appears once the first session has been written.",
       "write": "Write page now",
@@ -256,7 +256,16 @@
       "SceneCellar": "The cellar",
       "Letter": "A letter from the miller",
       "Picture": "The mill at night",
-      "Note": "The troll is dead, but the miller has not told us everything."
+      "Note": "The troll is dead, but the miller has not told us everything.",
+      "Tips": "Tips (Did you know?)"
+    },
+    "Tips": {
+      "note": "Write a line for the page. It appears on the page and on the \"Previously\" card at the next start.",
+      "writeNow": "\"Write page now\" creates the page during the evening without ending the session.",
+      "removeFact": "The X next to an entry takes it off the page before the page is written.",
+      "previously": "The book icon behind a past session shows its \"Previously\" card in the chat again.",
+      "missed": "Players who come late get the card \"What you missed\", privately and by itself.",
+      "openPage": "Click a past session to open its page in the journal."
     }
   }
 }

@@ -9,6 +9,7 @@ import {addEvent, attendeesOf, closePresence, combatSnapshot, fingerprint, isIdl
   needsNewSession, noteBlock, noteOf, pageSort, photosOf, previouslyCard, removeEvent, renderPage, replaceNote, startSession,
   summarize, updatePresence, worthWriting, counted} from "./logic.mjs";
 import {readerLanguage} from "./language.mjs";
+import {tipUsed} from "./tips.mjs";
 import {trace} from "./trace.mjs";
 import {countFeature} from "./usage.mjs";
 
@@ -196,6 +197,7 @@ export function removeFact(id) {
     if ( !session || !removeEvent(session, id) ) return false;
     session.dirtyPage = true;
     countFeature(MODULE_ID, "factRemoved");
+    tipUsed(MODULE_ID, "factRemoved");
     await save({now: true});
     onChanged();
     return true;
@@ -298,6 +300,7 @@ export function setNote(text, pageId = "") {
       if ( page ) await changePageNote(page, note);
     }
     countFeature(MODULE_ID, "noteSaved");
+    tipUsed(MODULE_ID, "noteSaved");
     onChanged();
   });
 }
@@ -608,7 +611,10 @@ async function writeSessionPage(session, {manual = false} = {}) {
   session.dirtyPage = false;
   session.written = (session.written ?? 0) + 1;
   trace.add("page-written", {number: session.number, manual, final: !!session.final, facts: session.events.length});
-  if ( manual ) countFeature(MODULE_ID, "pageManual");
+  if ( manual ) {
+    countFeature(MODULE_ID, "pageManual");
+    tipUsed(MODULE_ID, "pageManual");
+  }
   else countFeature(MODULE_ID, "pageWritten");
   return page;
 }
@@ -657,7 +663,10 @@ export async function postPreviouslyCard(pageId, {manual = false, mode} = {}) {
     flags: {[MODULE_ID]: {kind: "previously", pageId}}
   });
   trace.add("previously", {pageId, manual, mode: choice});
-  if ( manual ) countFeature(MODULE_ID, "previouslyReposted");
+  if ( manual ) {
+    countFeature(MODULE_ID, "previouslyReposted");
+    tipUsed(MODULE_ID, "previouslyReposted");
+  }
   else countFeature(MODULE_ID, "previouslyPosted");
   return message;
 }
@@ -702,6 +711,7 @@ async function sendMissed(session, userId, now) {
   });
   trace.add("missed", {userId, facts: missed.events.length, firstTime: missed.firstTime});
   countFeature(MODULE_ID, "missedSent");
+  tipUsed(MODULE_ID, "missedSent");
 }
 
 /* -------------------------------------------- */

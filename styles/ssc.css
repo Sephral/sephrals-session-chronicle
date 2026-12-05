@@ -126,6 +126,11 @@
   color: var(--ssc-ink);
 }
 
+/* The tip line of the shared library sits above the body, in line with its padding */
+.ssc-app .window-content > .sephral-tip {
+  margin: 10px 14px 0;
+}
+
 .ssc-app .ssc-body {
   display: flex;
   flex-direction: column;
@@ -293,9 +298,11 @@
   gap: 6px;
 }
 
+/* Each button as wide as its label, so none breaks onto two lines while the others stay on one */
 .ssc-app .ssc-buttons button {
-  flex: 1 1 140px;
-  padding: 4px 8px;
+  flex: 1 1 auto;
+  padding: 4px 10px;
+  white-space: nowrap;
 }
 
 /* The pages of the Chronicle journal */

@@ -8,6 +8,7 @@ import {readerLanguage} from "./language.mjs";
 import {attendeesOf} from "./logic.mjs";
 import {currentState, endSession, factText, formatDate, journal, noteOfPage, removeFact, repostPreviously, sessionPages,
   setNote, writeNow} from "./chronicle.mjs";
+import {renderTip, tipUsed} from "./tips.mjs";
 import {countFeature} from "./usage.mjs";
 
 const {ApplicationV2, HandlebarsApplicationMixin} = foundry.applications.api;
@@ -141,6 +142,7 @@ export class ChronicleApp extends HandlebarsApplicationMixin(ApplicationV2) {
   _onRender(context, options) {
     super._onRender(context, options);
     this.element.dataset.sscTheme = setting("theme");
+    renderTip(this.element.querySelector(".window-content"), MODULE_ID, {app: this});
     const field = this.isSample ? null : this.element.querySelector(".ssc-note-field");
     field?.addEventListener("change", () => {
       const open = currentState().current;
@@ -172,6 +174,7 @@ export class ChronicleApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static #onOpenPage(event, target) {
     openPage(target.dataset.page);
     countFeature(MODULE_ID, "pageOpened");
+    tipUsed(MODULE_ID, "pageOpened");
   }
 
   static async #onPreviously(event, target) {

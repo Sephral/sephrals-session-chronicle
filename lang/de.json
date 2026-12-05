@@ -120,7 +120,7 @@
       "removeFact": "Diesen Eintrag von der Seite nehmen",
       "noteLabel": "Eine Zeile von dir für die Seite",
       "notePlaceholder": "Woran soll sich die Runde von diesem Abend erinnern?",
-      "noteHintOpen": "Kommt auf die Seite und auf die Karte Was bisher geschah bei der nächsten Sitzung.",
+      "noteHintOpen": "Kommt auf die Seite und bei der nächsten Sitzung auf die Karte „Was bisher geschah“.",
       "noteHintLast": "Ändert die Seite {name}.",
       "noteHintNone": "Erscheint, sobald die erste Sitzung geschrieben ist.",
       "write": "Seite jetzt schreiben",
@@ -256,7 +256,16 @@
       "SceneCellar": "Der Keller",
       "Letter": "Ein Brief des Müllers",
       "Picture": "Die Mühle bei Nacht",
-      "Note": "Der Troll ist tot, aber der Müller hat uns nicht alles erzählt."
+      "Note": "Der Troll ist tot, aber der Müller hat uns nicht alles erzählt.",
+      "Tips": "Tipps (Wusstest du?)"
+    },
+    "Tips": {
+      "note": "Schreib eine Zeile für die Seite. Sie steht auf der Seite und auf der Karte „Was bisher geschah“.",
+      "writeNow": "„Seite jetzt schreiben“ legt die Seite schon am Abend an, ohne die Sitzung zu beenden.",
+      "removeFact": "Mit dem X neben einem Eintrag nimmst du ihn von der Seite, bevor sie geschrieben wird.",
+      "previously": "Das Buchsymbol hinter einer Sitzung zeigt ihre Karte „Was bisher geschah“ noch einmal im Chat.",
+      "missed": "Wer später kommt, bekommt die Karte „Was du verpasst hast“ von selbst und nur für sich.",
+      "openPage": "Ein Klick auf eine vergangene Sitzung öffnet ihre Seite im Journal."
     }
   }
 }

@@ -84,6 +84,10 @@ The journal *Chronicle* is created with the first page. With *Players may read t
 | Note natural 20s and 1s | Big moments |
 | Note shown pictures and handouts | Shown at the table |
 
+## Tips
+
+The chronicle window shows one quiet tip at a time about a feature you have not used yet (*Did you know?*), with *Show me*, *Next tip*, *Hide this tip* and *No tips*. Tips are kept in the browser per world. The client setting *Show tips* switches them off. The sample windows list all tips.
+
 ## Self test
 
 *Run self test* in the module settings (GMs) checks after an update that everything the module relies on in Foundry is there: journals, chat, permission levels, users, the sockets for shown pictures, scenes and combats, the template and the texts, and runs the rules on a small example. It writes nothing. It also lists which other Sephral modules it found. The result goes to a notification and a whisper to you. The module remembers the Foundry version it was verified with and tells you once when Foundry is newer.

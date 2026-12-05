@@ -5,6 +5,7 @@
 import {MODULE_ID, esc, t} from "./config.mjs";
 import {ChronicleApp, buildContext} from "./app.mjs";
 import {formatDate, formatSpan, textContext} from "./chronicle.mjs";
+import {tipListHtml} from "./tips.mjs";
 import {missedCard, previouslyCard, renderPage, startSession, summarize} from "./logic.mjs";
 import {markSample, openSampleChat, openSampleHtml, sampleActions, sampleCast, sampleId, sampleText} from "./samples.mjs";
 
@@ -156,6 +157,8 @@ export function sampleWindows() {
     {id: "window-empty", group: windows, label: s("WindowEmpty"), open: openWindow("window-empty", {running: false, pages: 0})},
     {id: "window-player", group: windows, label: s("WindowPlayer"), open: openWindow("window-player", {running: false, pages: 3, player: true})}
   ];
+  entries.push({id: "tips", group: windows, label: s("Tips"), open: () => openSampleHtml({moduleId: MODULE_ID, id: "tips", title: s("Tips"),
+    width: 560, body: () => tipListHtml(MODULE_ID)})});
   const page = (id, label, build) => entries.push({id, group: pages, label,
     open: () => openSampleHtml({moduleId: MODULE_ID, id, title: label, width: 560,
       body: () => `<div class="journal-entry-page"><div class="ssc-sample-page">${build()}</div></div>`})});
