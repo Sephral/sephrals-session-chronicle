@@ -96,7 +96,7 @@ The chronicle window shows one quiet tip at a time about a feature you have not 
 
 For bug reports, the GM saves one file about all of Sephral’s modules in this world: `Save debug file` in the module settings, or `Save Debug File (Sephral’s Modules)` in the context menu of a chat message.
 
-The file contains chat text and whispers. Check it before you share it. For Session Chronicle it holds counts and states of the running session, the settings and the latest decisions of the module, no names or texts of your table.
+It starts with a short summary and also lists where the world runs, the errors and warnings of the session from every source and the core and system settings the module depends on. The file contains chat text, whispers and error messages. Check it before you share it. For Session Chronicle it holds counts and states of the running session, the settings and the latest decisions of the module, no names or texts of your table.
 
 ## Sephral’s Modules
 
