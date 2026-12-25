@@ -92,6 +92,14 @@ The chronicle window shows one quiet tip at a time about a feature you have not 
 
 *Run self test* in the module settings (GMs) checks after an update that everything the module relies on in Foundry is there: journals, chat, permission levels, users, the sockets for shown pictures, scenes and combats, the template and the texts, and runs the rules on a small example. It writes nothing. It also lists which other Sephral modules it found. The result goes to a notification and a whisper to you. The module remembers the Foundry version it was verified with and tells you once when Foundry is newer.
 
+## Module tools
+
+When Sephral's modules bring more than two tools, one button in the token controls on the left collects them: *Sephral’s Module Tools* (grid icon). A click opens a small window that lists every tool by name, sorted into categories. With many modules it has a tab for each category, a search and the tools used last. It only shows what this user may use.
+
+The star behind a name keeps a tool in the bar, right below the button, and another click takes it out again. Every user decides this for themselves. Until then a few tools are chosen. Switches that show a state, for example a running recording, always stay in the bar, and so do the buttons of all other modules.
+
+Arrow keys move through the list, Enter opens a tool and Escape closes the window. With one or two tools there is no such button, and the modules keep their own buttons in the bar.
+
 ## Debug file
 
 For bug reports, the GM saves one file about all of Sephral’s modules in this world: `Save debug file` in the module settings, or `Save Debug File (Sephral’s Modules)` in the context menu of a chat message.

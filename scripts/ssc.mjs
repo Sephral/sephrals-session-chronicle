@@ -7,6 +7,7 @@ import {registerDebug} from "./debug.mjs";
 import {saveDebugFile} from "./debug-file.mjs";
 import {chronicleTips} from "./chronicle-tips.mjs";
 import {registerHubModule} from "./hub.mjs";
+import {registerTools} from "./menu.mjs";
 import {registerTips} from "./tips.mjs";
 import {applyModuleLanguage} from "./language.mjs";
 import {noticeNewVersions, runSelfTest} from "./selftest.mjs";
@@ -22,6 +23,7 @@ const TICK_MS = 60 * 1000;
 
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTools(MODULE_ID, {tools: [{control: TOOL, category: "memories", order: 10}]});
   registerTips(MODULE_ID, chronicleTips());
   registerSettings({
     language: value => changeLanguage(value, refreshChronicle),
